@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --color-ink-950: #050505;
+  --color-ink-900: #0a0a0a;
+  --color-ink-850: #0e0e0e;
+  --color-ink-800: #121212;
+  --color-ink-700: #1a1a1a;
+  --color-ink-600: #242424;
+
+  --color-accent: #e4e4e7;
+  --color-accent-strong: #ffffff;
+  /* corner radii: 1.5x tighter than Tailwind defaults */
+  --radius-sm: 0.167rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.333rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.667rem;
+
+  --color-ok: #3ddc97;
+  --color-danger: #ff5d73;
+  --color-warn: #ffb84d;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: #e9e9f0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+/* Text inputs and logs stay selectable */
+input,
+textarea,
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+::selection {
+  background: rgb(255 255 255 / 0.25);
+}
+
+/* ───────────────────────── Scrollbars ───────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.14) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.22);
+  background-clip: content-box;
+  border: 3px solid transparent;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@utility card {
+    @apply rounded-2xl border border-white/[0.07] bg-white/[0.025];
+  }
+@utility btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-[13px] font-semibold
+      transition duration-150 ease-out select-none
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+      disabled:cursor-not-allowed disabled:opacity-40;
+  }
+@utility btn-primary {
+  @apply btn bg-zinc-100 text-zinc-950 shadow-[0_1px_0_rgb(255_255_255/0.5)_inset]
+    hover:bg-white active:translate-y-px;
+}
+@utility btn-ghost {
+    @apply btn border border-white/[0.09] bg-white/[0.04] text-zinc-200
+      hover:border-white/[0.16] hover:bg-white/[0.08] active:translate-y-px;
+  }
+@utility btn-danger {
+    @apply btn border border-danger/30 bg-danger/10 text-danger
+      hover:bg-danger/20 active:translate-y-px;
+  }
+@utility btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+@utility icon-btn {
+    @apply inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-zinc-400 transition
+      hover:bg-white/[0.08] hover:text-zinc-100;
+  }
+@utility chip {
+    @apply inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-zinc-400;
+  }
+@utility kbd {
+    @apply rounded-md border border-white/[0.1] bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-zinc-500;
+  }
+@utility section-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500;
+  }
+
+/* Running pulse */
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgb(61 220 151 / 0.55); }
+  100% { box-shadow: 0 0 0 8px rgb(61 220 151 / 0); }
+}
+.pulse-ok {
+  animation: ring 1.6s ease-out infinite;
+}
+
+/* Page transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.page-leave-to {
+  opacity: 0;
+}
+
+/* Native <dialog> backdrop */
+dialog::backdrop {
+  background: rgb(4 4 8 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
